@@ -1,21 +1,31 @@
-@import "tailwindcss";
+:root {
+  --bg: #000;
+  --fg: #ededed;
+  --fg-strong: #fff;
+  --muted: #a1a1a1;
+  --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  --font-mono:
+    var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
+  --space-2: 8px;
+  --space-4: 16px;
+  --space-8: 32px;
+  --space-16: 64px;
+  color-scheme: dark light;
+}
 
-@theme {
-  --color-background: #292929;
-  --color-foreground: #f0efed;
-  --font-sans: var(--font-manrope), ui-sans-serif, sans-serif;
-  --font-display: var(--font-instrument-serif), ui-serif, serif;
-  --tracking-widest: 0.2em;
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #fff;
+    --fg: #171717;
+    --fg-strong: #000;
+    --muted: #666;
+  }
 }
 
 html,
 body {
-  background: var(--color-background);
-  color: var(--color-foreground);
-  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
   margin: 0;
-}
-
-.companies-stage {
-  height: min(70dvh, 36rem);
 }
