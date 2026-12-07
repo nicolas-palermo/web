@@ -1,24 +1,23 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, Manrope } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import type { ReactNode } from "react";
 
 import "./globals.css";
 
-const manrope = Manrope({
+const geistSans = Geist({
   subsets: ["latin"],
-  variable: "--font-manrope",
+  variable: "--font-geist-sans",
 });
 
-const instrumentSerif = Instrument_Serif({
+const geistMono = Geist_Mono({
   subsets: ["latin"],
-  variable: "--font-instrument-serif",
-  weight: "400",
+  variable: "--font-geist-mono",
 });
 
 export const metadata: Metadata = {
   description:
-    "Nicolas Palermo — ML engineer turned product engineer at Plaude.",
-  title: "Nicolas Palermo",
+    "Nico's portfolio. Product-obsessed engineer, formerly an ML researcher.",
+  title: "Gordo Sistemas",
 };
 
 interface RootLayoutProps {
@@ -26,10 +25,8 @@ interface RootLayoutProps {
 }
 
 const RootLayout = ({ children }: RootLayoutProps) => (
-  <html className={`${manrope.variable} ${instrumentSerif.variable}`} lang="en">
-    <body className="bg-background text-foreground m-0 min-h-dvh font-sans antialiased">
-      {children}
-    </body>
+  <html className={`${geistSans.variable} ${geistMono.variable}`} lang="en">
+    <body>{children}</body>
   </html>
 );
 
